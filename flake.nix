@@ -54,13 +54,14 @@
       devShells = forAllSystems (
         { pkgs }:
         {
-          shellHook = ''
-            if [ -d .git ]; then
-              echo "Initializing missing Git submodules..."
-              git submodule update --init --recursive
-            fi
-          '';
           default = pkgs.mkShell {
+             shellHook = ''
+               if [ -d .git ]; then
+                 echo "Initializing missing Git submodules..."
+                 git submodule update --init --recursive
+               fi
+             '';
+
             # The Nix packages provided in the environment
             nativeBuildInputs = with pkgs; [
               pkg-config
